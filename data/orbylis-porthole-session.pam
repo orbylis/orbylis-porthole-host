@@ -1,4 +1,6 @@
 #%PAM-1.0
 # Only orbylis-porthole-hostd starts this, for a person whose password it has just checked. None is asked here.
 account    include    system-auth
+# Screen Time: no sign-in while a child's time is up (ignored where orbylis-family is not installed)
+-account   [success=ok new_authtok_reqd=ok module_unknown=ignore default=bad] pam_orbylis_family.so
 session    include    system-auth

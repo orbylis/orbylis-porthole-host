@@ -7,4 +7,6 @@ auth       required    pam_deny.so
 account    include     system-auth
 # Family time limits, where that is installed
 -account   [success=ok new_authtok_reqd=ok module_unknown=ignore default=bad] pam_malcontent.so
+# Screen Time: no sign-in while a child's time is up (ignored where orbylis-family is not installed)
+-account   [success=ok new_authtok_reqd=ok module_unknown=ignore default=bad] pam_orbylis_family.so
 session    include     system-auth
