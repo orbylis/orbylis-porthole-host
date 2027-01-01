@@ -1,0 +1,6 @@
+[Unit]
+Description=Remote Control for this desktop
+Requires=orbylis-porthole-agent.socket
+
+[Service]
+ExecStart=@libexecdir@/orbylis-porthole-agent

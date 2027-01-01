@@ -1,0 +1,4 @@
+#%PAM-1.0
+# Only orbylis-porthole-hostd starts this, for a person whose password it has just checked. None is asked here.
+account    include    system-auth
+session    include    system-auth

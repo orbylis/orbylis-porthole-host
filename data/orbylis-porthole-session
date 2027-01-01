@@ -1,0 +1,12 @@
+#!/usr/bin/sh
+# A Pantheon session with no screen, for someone who signs in from another computer while not signed in here. Gala has
+# no monitor until the agent asks for one. Nothing of the person's own settings is changed.
+export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+
+# In the runtime folder, and taken away again when this stops
+drop_in="$XDG_RUNTIME_DIR/systemd/user/org.orbylis.gala.service.d"
+mkdir -p "$drop_in"
+printf '[Service]\nExecStart=\nExecStart=/usr/bin/gala --headless\n' > "$drop_in/50-porthole.conf"
+
+systemctl --user daemon-reload
+exec /usr/bin/pantheon-wayland-session

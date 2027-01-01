@@ -1,0 +1,12 @@
+[Unit]
+Description=Desktop with no screen for %i
+# Turning Remote Control off ends it
+PartOf=orbylis-porthole-hostd.service
+
+[Service]
+User=%i
+PAMName=orbylis-porthole-session
+Environment=XDG_SESSION_TYPE=wayland XDG_SESSION_CLASS=user XDG_SESSION_DESKTOP=pantheon-wayland
+Environment=DESKTOP_SESSION=pantheon-wayland XDG_CURRENT_DESKTOP=Pantheon
+ExecStart=@libexecdir@/orbylis-porthole-session
+ExecStopPost=-/usr/bin/sh -c 'rm -f "$XDG_RUNTIME_DIR/systemd/user/org.orbylis.gala.service.d/50-porthole.conf"; DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus" systemctl --user daemon-reload'

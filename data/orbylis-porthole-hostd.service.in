@@ -1,0 +1,17 @@
+[Unit]
+Description=Remote Control
+After=tailscaled.service network.target
+
+[Service]
+ExecStart=@libexecdir@/orbylis-porthole-hostd
+Restart=on-failure
+RuntimeDirectory=orbylis-porthole
+StateDirectory=orbylis-porthole
+UMask=0077
+PrivateTmp=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+
+[Install]
+WantedBy=multi-user.target

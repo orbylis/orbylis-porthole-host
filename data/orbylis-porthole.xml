@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<service>
+  <short>Orbylis Remote Control</short>
+  <description>Sign-in for Remote Control, and the picture and sound it sends</description>
+  <port protocol="tcp" port="7444"/>
+  <port protocol="udp" port="47640-47699"/>
+</service>
