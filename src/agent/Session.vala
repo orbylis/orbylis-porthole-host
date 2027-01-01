@@ -7,6 +7,7 @@
 namespace PortholeHost {
     [DBus (name = "org.orbylis.gala.RemoteAccess")]
     private interface Shell : Object {
+        public signal void porthole_local_input ();
         public abstract async void set_porthole_client (bool connected, bool trusted) throws Error;
     }
 
@@ -108,6 +109,11 @@ namespace PortholeHost {
             stop.begin (why);
         }
 
+        /* Someone is at this computer: their screens are theirs again */
+        private void on_local_input () {
+            stop.begin ("Someone used that computer");
+        }
+
         private void on_action (uint32 id, string action) {
             if (id == notification && action == "disconnect") {
                 stop.begin ("Disconnected from the notification");
@@ -119,6 +125,7 @@ namespace PortholeHost {
                 if (shell == null) {
                     shell = yield Bus.get_proxy<Shell> (BusType.SESSION, "org.orbylis.gala",
                                                         "/org/orbylis/gala/RemoteAccess");
+                    shell.porthole_local_input.connect (on_local_input);
                 }
                 yield shell.set_porthole_client (connected, trusted);
             } catch (Error e) {
@@ -147,8 +154,10 @@ namespace PortholeHost {
             awake = null;
             message ("Session ended: %s", why);
             if (media != null) {
-                if (why == "replaced") {
-                    media.send_word ("session-replaced");
+                var word = why == "replaced" ? "session-replaced" :
+                           why == "Someone used that computer" ? "session-taken-back" : null;
+                if (word != null) {
+                    media.send_word (word);
                     /* Sent on a thread of its own: stopped at once, the pipeline would take the word with it */
                     Timeout.add (300, stop.callback);
                     yield;

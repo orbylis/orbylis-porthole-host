@@ -177,6 +177,7 @@ public class FakeDisplayConfig : Object {
 
 [DBus (name = "org.orbylis.gala.RemoteAccess")]
 public class FakeShell : Object {
+    public signal void porthole_local_input ();
     [DBus (visible = false)]
     public string said = "";
 
