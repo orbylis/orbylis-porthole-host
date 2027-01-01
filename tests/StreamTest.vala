@@ -402,16 +402,25 @@ void test_stream (string program, string folder, DBusConnection bus) throws Erro
     ended (desktop, said);
     second.close ();
 
+    /* Someone touches the computer's own keyboard or mouse: the viewer is told, and the session ends */
+    desktop.shell.said = "";
+    var taken = new Viewer (agent);
+    taken.watching ();
+    desktop.shell.porthole_local_input ();
+    wait_for (() => taken.got_word ("session-taken-back"), "word that it was taken back");
+    ended (desktop, "true true;");
+    taken.close ();
+
     /* Disconnect, on the notification */
     desktop.shell.said = "";
     viewer = new Viewer (agent);
     viewer.watching ();
-    wait_for (() => desktop.notifications.shown == 4, "the notice");
+    wait_for (() => desktop.notifications.shown == 5, "the notice");
     desktop.notifications.action_invoked (1, "disconnect");
-    desktop.notifications.action_invoked (4, "other");
+    desktop.notifications.action_invoked (5, "other");
     settle ();
     assert (desktop.shell.said == "true true;");
-    desktop.notifications.action_invoked (4, "disconnect");
+    desktop.notifications.action_invoked (5, "disconnect");
     ended (desktop, "true true;");
     viewer.close ();
 
